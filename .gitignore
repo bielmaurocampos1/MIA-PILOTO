@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+storage/
+uploads/
+generated/
+logs/
+temp/
+cache/
+*.zip
+*.db
+*.sqlite
+runtime-port.txt
+npm-debug.log*
+.DS_Store

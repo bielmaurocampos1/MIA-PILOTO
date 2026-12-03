@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: mia-logo-studio-v86
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run check
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    maxShutdownDelaySeconds: 120
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_TEXT_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-2
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BUSINESS_WHATSAPP
+        sync: false
+      - key: STORAGE_ROOT
+        value: /var/data/mia-logo-studio
+    disk:
+      name: mia-data
+      mountPath: /var/data
+      sizeGB: 5

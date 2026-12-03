@@ -1,0 +1,24 @@
+{
+  "name": "mia-logo-studio-v8-7",
+  "version": "8.7.5",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/js/app.js && node --check public/js/login.js",
+    "test": "npm run check",
+    "test:smoke": "node tests/smoke-render.mjs"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "multer": "^2.0.2",
+    "openai": "^6.48.0",
+    "sharp": "^0.35.3",
+    "pdf-lib": "^1.17.1",
+    "bcryptjs": "^2.4.3"
+  },
+  "engines": {
+    "node": ">=20 <23"
+  }
+}
